@@ -19,8 +19,8 @@ osacompile -o HideAnyway.app main.applescript
 /usr/libexec/PlistBuddy -c "Add :CFBundleIdentifier string com.zhangyajie.HideAnyway" \
     HideAnyway.app/Contents/Info.plist
 
-# 复制原始图标(如果存在)
-ICON_SRC="/Applications/back_desktop.app/Contents/Resources/applet.icns"
+# 复制项目自带的图标
+ICON_SRC="applet.icns"
 if [ -f "$ICON_SRC" ]; then
     cp "$ICON_SRC" HideAnyway.app/Contents/Resources/applet.icns
     /usr/libexec/PlistBuddy -c "Set :CFBundleIconFile applet" \

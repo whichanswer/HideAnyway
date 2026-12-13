@@ -1,8 +1,20 @@
 # HideAnyway
 
 > 一键回到干净的桌面 —— macOS 上缺失的 Windows「显示桌面」按钮
+>
+> Back to a clean desktop in one click — the missing Windows "Show Desktop" button for macOS
 
-## 痛点
+## 简介 | TL;DR
+
+**中文**:HideAnyway 是一个用 AppleScript 编写的极简 macOS 应用(仅约 30 行脚本,无任何依赖、无常驻进程)。单击它的图标,所有窗口瞬间消失、毫无动画,还你一个干干净净的桌面——就像 Windows 11 任务栏右下角的「显示桌面」按钮一样。被隐藏的应用不会退出,`Command + Tab` 即可恢复。
+
+**English**: HideAnyway is a minimalist macOS app written in pure AppleScript (~30 lines, zero dependencies, no background process). Click its icon and every window vanishes instantly — no animations, no fluff — leaving you a pristine desktop, just like the "Show Desktop" button in the Windows 11 taskbar corner. Hidden apps keep running; bring them back with `Command + Tab`.
+
+---
+
+## 痛点 | The Problem
+
+**中文**
 
 Windows 11 在任务栏右下角有一个「显示桌面」按钮,鼠标一点,所有窗口优雅地让开,瞬间回到桌面。
 
@@ -12,7 +24,19 @@ Windows 11 在任务栏右下角有一个「显示桌面」按钮,鼠标一点,�
 - 手动把每个窗口一个个最小化或关掉 —— 繁琐且丢失窗口状态;
 - 使用第三方「窗口管理」工具 —— 大多臃肿、收费,或者需要在后台常驻一个 helper 进程。
 
-## HideAnyway 是什么
+**English**
+
+Windows 11 has a "Show Desktop" button in the taskbar's bottom-right corner — one click and every window gracefully steps aside.
+
+**macOS has no such thing.** Your options are:
+
+- Press `F11` / `fn + F11` for Mission Control's desktop preview — with a sluggish animation, and clicking again just switches back; nothing is actually hidden;
+- Minimize or close every window one by one — tedious, and you lose window state;
+- Install a third-party "window manager" — usually bloated, paid, or requires a resident background helper process.
+
+## HideAnyway 是什么 | What It Does
+
+**中文**
 
 HideAnyway 是一个用 AppleScript 编写的极简应用。**单击它的图标,所有窗口瞬间消失,桌面上干干净净。**
 
@@ -23,7 +47,20 @@ HideAnyway 是一个用 AppleScript 编写的极简应用。**单击它的图标
 
 没有常驻进程,没有菜单栏图标,没有后台 helper。它就是桌面 / Dock 上的一个图标,点一下,世界清净了。
 
-## 恢复窗口
+**English**
+
+HideAnyway is a minimalist applet written in AppleScript. **Click its icon and every window disappears instantly — leaving a spotless desktop.**
+
+It does exactly two things:
+
+1. **Hides every visible non-Finder app** (equivalent to pressing `Command + H` on each) — windows vanish instantly, zero animation;
+2. **Closes every Finder window** (equivalent to `Command + W`) — same instant vanish.
+
+No resident process, no menu-bar icon, no background helper. It's just an icon on your Dock or Desktop — click, and the world goes quiet.
+
+## 恢复窗口 | Getting Windows Back
+
+**中文**
 
 被「隐藏」的应用**不会退出**,状态完好:
 
@@ -32,9 +69,20 @@ HideAnyway 是一个用 AppleScript 编写的极简应用。**单击它的图标
 
 > 注意:Finder 窗口是「关闭」而非「隐藏」(Finder 不响应 `Command + H` 的完整隐藏),重新按 `Command + N` 打开即可, Finder 会记住上次浏览的路径。
 
-## 安装
+**English**
 
-### 方式一:直接构建
+"Hidden" apps **never quit** — all state intact:
+
+- `Command + Tab` to the app you want, it's back;
+- Or simply click its Dock icon.
+
+> Note: Finder windows are *closed*, not hidden (Finder doesn't fully respond to `Command + H`). Reopen with `Command + N` — Finder remembers where you were.
+
+## 安装 | Installation
+
+### 方式一:直接构建 | Option A: Build from source
+
+**中文**
 
 ```bash
 git clone <this-repo>
@@ -43,17 +91,42 @@ cd HideAnyway
 mv HideAnyway.app /Applications/
 ```
 
-### 方式二:使用 Script Editor
+**English**
+
+```bash
+git clone <this-repo>
+cd HideAnyway
+./build.sh          # produces HideAnyway.app
+mv HideAnyway.app /Applications/
+```
+
+### 方式二:使用 Script Editor | Option B: via Script Editor
+
+**中文**
 
 1. 打开 **Script Editor**(脚本编辑器);
 2. 粘贴 `main.applescript` 的内容;
 3. `File → Export → File Format: Application`,命名为 `HideAnyway`。
 
-### 添加到 Dock / 桌面
+**English**
+
+1. Open **Script Editor**;
+2. Paste the contents of `main.applescript`;
+3. `File → Export → File Format: Application`, name it `HideAnyway`.
+
+### 添加到 Dock / 桌面 | Add to Dock / Desktop
+
+**中文**
 
 把 `HideAnyway.app` 拖进 Dock 右侧区域,就能像 Win11 任务栏按钮一样一键回到桌面;也可以放在桌面上直接双击。
 
-## 首次运行的权限
+**English**
+
+Drag `HideAnyway.app` into the right section of your Dock and it works like the Win11 taskbar button; or keep it on the Desktop and double-click.
+
+## 首次运行的权限 | First-Run Permission
+
+**中文**
 
 首次点击运行时,macOS 会弹出授权提示:
 
@@ -63,9 +136,25 @@ mv HideAnyway.app /Applications/
 
 若系统弹出的设置窗看不到对应条目,先运行一次 HideAnyway,该条目才会出现在列表里。
 
-## 工作原理
+**English**
+
+On first run, macOS will ask:
+
+> **"HideAnyway" wants to control "System Events"**
+
+Allow it under **System Settings → Privacy & Security → Automation** (this system-automation permission is what makes hiding other apps possible). One-time only.
+
+If the entry doesn't appear in the list, run HideAnyway once first — it shows up only after the app has requested it.
+
+## 工作原理 | How It Works
+
+**中文**
 
 核心 AppleScript(完整代码见 [`main.applescript`](main.applescript)):
+
+**English**
+
+The core AppleScript (full source in [`main.applescript`](main.applescript)):
 
 ```applescript
 tell application "System Events"
@@ -74,24 +163,38 @@ end tell
 
 repeat with proc in appList
     try
-        set visible of proc to false   -- Command + H,无动画隐藏
+        set visible of proc to false   -- Command + H, no animation
     end try
 end repeat
 
 tell application "Finder"
-    close every window                 -- 关闭 Finder 窗口
+    close every window                 -- close Finder windows
 end tell
 ```
 
-## 已知限制
+## 已知限制 | Known Limitations
+
+**中文**
 
 - Finder 窗口被**关闭**而非隐藏(角标位置、Tab 布局会丢失,普通路径浏览不受影响);
 - 无法隐藏全屏(Space 切换场景下的)某些系统级界面,如调度中心本身;
 - 需要 macOS 的「自动化」权限,首次使用需手动允许一次。
 
-## 为什么叫 HideAnyway
+**English**
+
+- Finder windows are **closed**, not hidden (tab layout is lost; normal browsing state is remembered);
+- Cannot hide some system-level surfaces in fullscreen/Space-switching contexts, e.g. Mission Control itself;
+- Requires the macOS "Automation" permission — approve once on first run.
+
+## 为什么叫 HideAnyway | Why "HideAnyway"
+
+**中文**
 
 无论前面有多少窗口、什么应用 —— **Anyway,全部 Hide。**
+
+**English**
+
+No matter how many windows, which apps — **Anyway, Hide them all.**
 
 ## License
 

@@ -23,7 +23,14 @@ osacompile -o HideAnyway.app main.applescript
 ICON_SRC="applet.icns"
 if [ -f "$ICON_SRC" ]; then
     cp "$ICON_SRC" HideAnyway.app/Contents/Resources/applet.icns
+    # 关键: 移除 osacompile 生成的 Assets.car 和 CFBundleIconName,
+    # 否则 macOS 会优先使用 Assets.car 里的通用灰色图标,覆盖自定义 icns
+    rm -rf HideAnyway.app/Contents/Resources/Assets.car
+    /usr/libexec/PlistBuddy -c "Delete :CFBundleIconName" \
+        HideAnyway.app/Contents/Info.plist 2>/dev/null || true
     /usr/libexec/PlistBuddy -c "Set :CFBundleIconFile applet" \
+        HideAnyway.app/Contents/Info.plist 2>/dev/null || \
+    /usr/libexec/PlistBuddy -c "Add :CFBundleIconFile string applet" \
         HideAnyway.app/Contents/Info.plist
 fi
 
